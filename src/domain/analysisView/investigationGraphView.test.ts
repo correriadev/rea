@@ -300,7 +300,7 @@ it("rejects missing selections, incompatible sources and oversized pages", () =>
     ),
   ).toMatchObject({
     ok: false,
-    error: { _tag: "AnalysisUnsupportedTargetError" },
+    error: { _tag: "AnalysisTargetFailureError", failure: { kind: "unsupported" } },
   });
   const oversized = {
     ...graph,
