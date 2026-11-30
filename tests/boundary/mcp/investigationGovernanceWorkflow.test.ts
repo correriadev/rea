@@ -145,7 +145,7 @@ it("writes separate source and migration governance and restores both with the s
           evidenceOutput: output,
           ...(bundle === undefined ? {} : { evidenceBundle: bundle }),
         },
-        formatExplicit: true,
+        structuredOutput: true,
       }),
     );
   const mapping = await run(graph, graphInput("Settings"), graphPath);
@@ -307,7 +307,7 @@ it("publishes two CLI graph revisions and restores both in a new MCP session", a
       }),
     },
     options: { evidenceOutput: firstPath },
-    formatExplicit: true,
+    structuredOutput: true,
   });
   const firstEvidence = evidenceSchema.parse(first);
   const child = {
@@ -317,7 +317,7 @@ it("publishes two CLI graph revisions and restores both in a new MCP session", a
   const second = await command.definition.run({
     args: { inputJson: JSON.stringify(child) },
     options: { evidenceBundle: firstPath, evidenceOutput: secondPath },
-    formatExplicit: true,
+    structuredOutput: true,
   });
   const secondEvidence = evidenceSchema.parse(second);
   const bundle = parseEvidenceBundle(
@@ -340,7 +340,7 @@ it("publishes two CLI graph revisions and restores both in a new MCP session", a
       inputJson: JSON.stringify({ ...child, patch: graphPatch("Refused") }),
     },
     options: { evidenceBundle: firstPath, evidenceOutput: secondPath },
-    formatExplicit: true,
+    structuredOutput: true,
   });
   expect(evidenceSchema.safeParse(refusal).success).toBe(false);
   expect(

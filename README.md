@@ -67,6 +67,10 @@ Setup registers REA with your agent and installs matching workflow instructions.
 
 ## Quick start
 
+This fork adds versioned investigation graphs, behavior governance, and
+portable Evidence for downstream validation. Use the installation guide's
+“Run REA from a checkout” section to build the fork and use its CLI and MCP launcher.
+
 **[Get started at rea.tools](https://rea.tools/get-started/)** for step-by-step
 instructions by operating system, agent, and analysis provider.
 
